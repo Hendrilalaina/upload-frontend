@@ -1,24 +1,24 @@
 <template>
-  <div class="p-6 border rounded shadow-md">
+  <div>
     <h2 class="text-xl font-bold mb-4">📤 Upload CSV File</h2>
 
     <form @submit.prevent="uploadFile" class="space-y-4">
       <!-- File input -->
       <div>
-        <label class="block mb-1 font-medium">Select CSV File</label>
+        <label class="block mb-1 font-medium text-slate-900">Select CSV File</label>
         <input
           type="file"
           accept=".csv"
           @change="handleFileChange"
           class="block w-full text-sm text-gray-700 file:mr-4 file:py-2 file:px-4
                  file:rounded file:border-0 file:text-sm file:font-semibold
-                 file:bg-blue-100 file:text-blue-700 hover:file:bg-blue-200"
+                 file:bg-green-100 file:text-green-700 hover:file:bg-green-200"
         />
       </div>
 
       <!-- Date input -->
       <div>
-        <label class="block mb-1 font-medium">Select Date</label>
+        <label class="block mb-1 font-medium text-slate-900">Select Date</label>
         <input
           type="date"
           v-model="selectedDate"
@@ -29,7 +29,7 @@
       <!-- Submit button -->
       <button
         type="submit"
-        class="w-full py-2 px-4 bg-blue-600 text-white rounded hover:bg-blue-700"
+        class="w-full py-2 px-4 bg-green-600 text-white rounded hover:bg-green-700"
         :disabled="!file"
       >
         Upload
@@ -61,6 +61,8 @@ const selectedDate = ref(new Date().toISOString().substring(0, 10));
 const message = ref("");
 const success = ref(false);
 
+const emit = defineEmits(["uploaded"]);
+
 const handleFileChange = (event) => {
   file.value = event.target.files[0];
 };
@@ -85,6 +87,9 @@ const uploadFile = async () => {
     message.value = data.data.message;
     success.value = true;
     file.value = null;
+
+    // notify parent
+    emit("uploaded");
   } catch (err) {
     console.error(err);
     message.value = err.response?.data?.detail || "Upload failed.";

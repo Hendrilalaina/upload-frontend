@@ -1,6 +1,6 @@
 <template>
-  <div class="p-6">
-    <h1 class="text-2xl font-bold mb-4">📅 Calendar Dashboard</h1>
+  <div class="px-6">
+    <h1 class="text-2xl font-bold mb-4 text-slate-900">📅 Calendar Dashboard</h1>
 
     <!-- Month navigation -->
     <div class="flex items-center justify-between mb-4">
@@ -10,7 +10,7 @@
       >
         ← Prev
       </button>
-      <h2 class="text-xl font-semibold">
+      <h2 class="text-xl font-semibold text-slate-900">
         {{ monthName }} {{ currentYear }}
       </h2>
       <button
