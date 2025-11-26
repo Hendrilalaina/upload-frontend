@@ -14,15 +14,11 @@
         @click="showUpload = true"
         class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 shadow"
       >
-        📤 Upload File
+        Upload File
       </button>
     </div>
 
-    <!-- Calendar -->
-    <CalendarDashboard @upload-success="refreshCalendar" />
-
-    <!-- Upload Button -->
-    
+    <CalendarDashboard @upload-success="refreshCalendar" />   
 
     <!-- Offcanvas Upload -->
     <transition name="slide">

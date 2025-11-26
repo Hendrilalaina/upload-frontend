@@ -1,6 +1,6 @@
 <template>
   <div class="px-6">
-    <h1 class="text-2xl font-bold mb-4 text-slate-900">📅 Calendar Dashboard</h1>
+    <h1 class="text-2xl font-bold mb-4 text-slate-900">Calendar Dashboard</h1>
 
     <!-- Month navigation -->
     <div class="flex items-center justify-between mb-4">

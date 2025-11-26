@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h2 class="text-xl font-bold mb-4">📤 Upload CSV File</h2>
+    <h2 class="text-xl font-bold mb-4">Upload CSV File</h2>
 
     <form @submit.prevent="uploadFile" class="space-y-4">
       <!-- File input -->
@@ -22,15 +22,24 @@
         <input
           type="date"
           v-model="selectedDate"
+          :max="today"
           class="border rounded px-3 py-2 w-full text-slate-900"
         />
       </div>
 
+      <!-- Future date warning -->
+      <p
+        v-if="isFutureDate"
+        class="text-red-600 font-semibold text-sm -mt-2"
+      >
+        Future dates are not allowed.
+      </p>
+
       <!-- Submit button -->
       <button
         type="submit"
-        class="w-full py-2 px-4 bg-green-600 text-white rounded hover:bg-green-700"
-        :disabled="!file"
+        class="w-full py-2 px-4 bg-green-600 text-white rounded hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed"
+        :disabled="!file || isFutureDate"
       >
         Upload
       </button>
@@ -51,26 +60,33 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import axios from "axios";
 
 const API_URL = "http://localhost:8000";
 
 const file = ref(null);
-const selectedDate = ref(new Date().toISOString().substring(0, 10));
+
+// today = YYYY-MM-DD
+const today = new Date().toISOString().substring(0, 10);
+
+// selected date defaults to today
+const selectedDate = ref(today);
+
 const message = ref("");
 const success = ref(false);
 
 const emit = defineEmits(["uploaded"]);
+
+// Detect if selected date is in the future
+const isFutureDate = computed(() => selectedDate.value > today);
 
 const handleFileChange = (event) => {
   file.value = event.target.files[0];
 };
 
 const uploadFile = async () => {
-  if (!file.value) {
-    message.value = "Please select a CSV file.";
-    success.value = false;
+  if (!file.value || isFutureDate.value) {
     return;
   }
 
@@ -80,15 +96,14 @@ const uploadFile = async () => {
 
   try {
     const { data } = await axios.post(`${API_URL}/upload`, formData, {
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
+      headers: { "Content-Type": "multipart/form-data" },
     });
+
     message.value = data.data.message;
     success.value = true;
+
     file.value = null;
 
-    // notify parent
     emit("uploaded");
   } catch (err) {
     console.error(err);
